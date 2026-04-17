@@ -14,4 +14,4 @@ There is no backend or local storage attached to this component yet. Because eve
 **Accessibility notes:**
 I made sure the entire card is fully navigable by keyboard following the strict tab flow requirements. The live time display uses aria-live polite so screen readers know it updates. The status dropdown uses an sr-only label so it remains visually clean but readable by assistive tech. Finally, I used JavaScript to manually trap and guide focus, so when you close the edit form, your cursor is safely returned to the Edit button instead of getting lost on the page.
 
-Live Demo: (paste your vercel link here)
+**Live Demo:** https://hng-stage-1-a.vercel.app/
