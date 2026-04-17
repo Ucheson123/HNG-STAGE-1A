@@ -1,0 +1,109 @@
+/* --- CSS Variables for Easy Theming --- */
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  
+  /* Priority Colors */
+  --priority-low: #10b981; 
+  --priority-med: #f59e0b;  
+  --priority-high: #ef4444; 
+  
+  /* Status Colors */
+  --status-pending: #64748b;
+  --status-progress: #3b82f6; 
+  --status-done: #10b981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: var(--bg-color); padding: 2rem; display: flex; justify-content: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+/* --- The Card Container --- */
+.todo-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border-left: 6px solid var(--status-pending); /* Default accent */
+  transition: all 0.3s ease;
+}
+
+/* --- STATE STYLING (Controlled by HTML attributes) --- */
+.todo-card[data-status="In Progress"] { border-left-color: var(--status-progress); }
+.todo-card[data-status="Done"] { border-left-color: var(--status-done); opacity: 0.8; }
+
+.todo-card[data-status="Done"] .todo-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-card[data-overdue="true"]:not([data-status="Done"]) {
+  border: 2px solid var(--priority-high);
+}
+
+.todo-card[data-priority="Low"] .priority-badge { background: #d1fae5; color: var(--priority-low); }
+.todo-card[data-priority="Medium"] .priority-badge { background: #fef3c7; color: var(--priority-med); }
+.todo-card[data-priority="High"] .priority-badge { background: #fee2e2; color: var(--priority-high); }
+
+/* --- View Mode Elements --- */
+.card-section { padding: 1.5rem; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.title-wrapper { display: flex; gap: 0.75rem; align-items: center; }
+.todo-checkbox { width: 1.2rem; height: 1.2rem; cursor: pointer; }
+.todo-title { font-size: 1.25rem; color: var(--text-main); }
+.badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+.overdue-badge { background: var(--priority-high); color: white; margin-left: 0.5rem; }
+
+.status-wrapper { margin-bottom: 1rem; }
+.status-control, .form-input { 
+  width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); 
+  border-radius: 6px; font-size: 1rem; color: var(--text-main); font-family: inherit;
+}
+
+/* --- Collapsible Description --- */
+.description-wrapper { margin-bottom: 1rem; }
+.collapsible-section { color: var(--text-muted); line-height: 1.5; }
+.collapsible-section.collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.expand-toggle { background: none; border: none; color: var(--status-progress); font-weight: 600; cursor: pointer; margin-top: 0.5rem; }
+.expand-toggle:hover { text-decoration: underline; }
+
+/* Due Date & Time */
+.due-date-text { font-size: 0.875rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.25rem; display: block; }
+.time-wrapper { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: 500; }
+
+/* Tags */
+.tags-list { display: flex; gap: 0.5rem; list-style: none; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tag { background: var(--bg-color); border: 1px solid var(--border-color); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+
+/* --- Buttons --- */
+.card-actions { display: flex; gap: 1rem; }
+.btn { flex: 1; padding: 0.75rem; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; border: none; }
+.btn-outline { background: white; border: 1px solid var(--border-color); color: var(--text-main); }
+.btn-outline:hover { background: var(--bg-color); }
+.btn-primary { background: var(--status-progress); color: white; }
+.btn-primary:hover { filter: brightness(0.9); }
+.btn-danger { background: white; border: 1px solid var(--priority-high); color: var(--priority-high); }
+.btn-danger:hover { background: #fee2e2; }
+
+/* --- Edit Form Elements --- */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
+.form-row { display: flex; gap: 1rem; flex-direction: column; } 
+
+@media (min-width: 768px) {
+  .form-row { flex-direction: row; } 
+  .half-width { flex: 1; }
+}
+
+.hidden { display: none !important; }
+.active { display: block; }
